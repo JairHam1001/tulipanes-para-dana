@@ -1,0 +1,43 @@
+* {box-sizing:border-box}
+body {margin:0;overflow:hidden;background:#05030e;color:#fff4ea;font-family:Georgia,serif}
+main,canvas {position:absolute;inset:0;width:100%;height:100%}
+main {touch-action:none;cursor:grab;user-select:none;overflow:hidden}
+main:active {cursor:grabbing}
+header,footer {position:fixed;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 12px #080116}
+header {top:max(5vh,env(safe-area-inset-top));background:radial-gradient(ellipse closest-side,#09041899,transparent)}
+small {font:normal 11px/1.4 system-ui;letter-spacing:.28em;text-transform:uppercase;color:#fac3d3}
+h1 {font-size:clamp(38px,5.3vw,77px);font-weight:normal;margin:5px 0;letter-spacing:-.045em}
+em {color:#ffb3ce;font-weight:normal}
+footer {bottom:max(18px,env(safe-area-inset-bottom));font:14px/1.4 system-ui;color:#e3d0e7}
+button {color:inherit;cursor:pointer;font:inherit}
+#pause,#reset {position:fixed;top:max(20px,env(safe-area-inset-top));right:20px;border:1px solid #ffd8ed55;border-radius:50%;width:44px;height:44px;background:#130c22a8;font:17px system-ui}
+#reset{right:auto;left:clamp(10px,2vw,20px);font-size:23px} header,footer,button{z-index:1} .touch{display:none} @media(pointer:coarse){.touch{display:inline}.mouse{display:none}}
+@media(max-width:600px){header{top:max(6vh,env(safe-area-inset-top))}small{font-size:10px}#pause,#reset{top:10px;right:10px;width:38px;height:38px}footer{font-size:13px}}
+@media(max-height:490px){header{top:8px}h1{font-size:29px;margin:0}footer{bottom:5px;font-size:12px}}
+#boom{position:fixed;left:50%;transform:translateX(-50%);bottom:max(52px,calc(env(safe-area-inset-bottom) + 42px));padding:12px 27px;border-radius:40px;border:1px solid #ffccd4aa;background:linear-gradient(115deg,#60204bde,#300d35f5);box-shadow:0 0 26px #ff447d55,inset 0 0 14px #ff8eab30;font:600 14px Georgia;letter-spacing:.17em;text-shadow:0 0 8px #ffb7cb;transition:.3s}
+#boom:before,#boom:after{content:'✦';color:#ffcaac;margin:0 11px}
+#boom:hover{box-shadow:0 0 35px #ff447da6,inset 0 0 15px #ff8eab70}
+#boom:disabled,.busy footer,.busy header,.busy #reset{opacity:0;pointer-events:none}
+header,footer,#reset{transition:opacity .45s}
+.message h1{display:none}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse closest-side,#fff 0%,#fff3d6 22%,#ff96bcbe 60%,#fa529744 100%),radial-gradient(ellipse 70% 5%,white,transparent)}
+@media(max-height:530px){#boom{bottom:26px;padding:8px 18px;font-size:12px}.message header{top:14px}}
+@media(max-width:460px){header{top:max(54px,env(safe-area-inset-top))}}
+#gift{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at center,#fff 0%,#fff9fbee 34%,#ffdce9a8 87%),repeating-linear-gradient(90deg,#fff5 0 16px,transparent 16px 32px),repeating-linear-gradient(#fff5 0 16px,transparent 16px 32px),#ffc6d9;transition:opacity 1.05s ease-in-out;--w:min(68vw,39vh,340px);--w:min(68vw,39dvh,340px)}
+#gift.leaving{opacity:0;pointer-events:none}
+#gift figure{position:relative;box-sizing:border-box;background:#fff;margin:0 0 clamp(22px,5vh,50px);width:var(--w);padding:calc(var(--w)*.045);border-radius:6px;transform:rotate(-4deg);box-shadow:0 24px 50px #a5356426,0 4px 10px #a535641a;transition:transform .95s,opacity .65s}
+#gift.leaving figure{transform:rotate(4deg) scale(.65);opacity:0}
+#gift img{display:block;width:100%;aspect-ratio: .707;object-fit:cover;object-position:center 42%;border-radius:3px}
+#gift figcaption{text-align:center;color:#bb4969;font:italic calc(var(--w)*.093)/1.65 'Segoe Script','Snell Roundhand',Georgia,serif}
+#gift figure:before{content:'';position:absolute;top:-4%;left:26%;width:48%;height:9%;background:radial-gradient(#fffc 1.5px,transparent 2px) 0 0/12px 12px,#ffabc4ba;transform:rotate(9deg);clip-path:polygon(0 0,100% 0,98% 19%,100% 40%,98% 60%,100% 81%,98% 100%,0 100%,2% 80%,0 60%,2% 40%,0 20%)}
+#gift figure:after{content:'♡';position:absolute;right:-12%;top:7%;font:calc(var(--w)*.24)/1 Georgia;color:#ed7298;transform:rotate(23deg);text-shadow:2px 3px white}
+#openGift{padding:.72em 2em;border:2px solid white;background:linear-gradient(#fc92b2,#e65583);font:bold clamp(18px,2.65vh,24px) Georgia;box-shadow:0 6px 18px #c0437044,inset 0 -3px #b21f5122;border-radius:40px;color:white;transition:transform .3s,opacity .35s}
+#openGift:hover{transform:translateY(-3px)}
+#openGift:disabled{opacity:0}
+#openGift span{margin-left:6px}
+#gift i{position:absolute;top:-12%;z-index:-1;pointer-events:none;animation:fall var(--duration) linear var(--delay) infinite}
+#gift i:before{content:'';display:block;width:100%;aspect-ratio:.68;border-radius:85% 20% 75% 30%;background:radial-gradient(ellipse at 30% 26%,#fff6faab,transparent 50%),linear-gradient(120deg,#ffa2be,#ff649a 75%,#ffc4d7);box-shadow:inset -2px -2px 4px #fff6;animation:flutter var(--speed) ease-in-out var(--delay) infinite alternate}
+@keyframes fall{to{transform:translate3d(var(--drift),126vh,0) rotate(240deg)}}
+@keyframes flutter{from{transform:translateX(-24px) rotateY(20deg) rotate(-50deg)}to{transform:translateX(24px) rotateY(155deg) rotate(110deg)}}
+.waiting main,.waiting header,.waiting footer,.waiting>button{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#gift i,#gift i:before{animation-play-state:paused}}

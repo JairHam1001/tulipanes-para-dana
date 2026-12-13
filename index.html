@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Un universo de tulipanes para Dana</title>
+<link rel="stylesheet" href="css/estilos.css">
+<body class="waiting">
+<section id="gift" aria-label="Un regalo para Dana">
+  <figure>
+    <img src="img/hello kitty con tulipanes.jpg" alt="Hello Kitty con un tulipán rosa">
+    <figcaption>Mi Dana ♡</figcaption>
+  </figure>
+  <button id="openGift">Para ti <span aria-hidden="true">♥</span></button>
+</section>
+<main aria-label="Galaxia de tulipanes. Arrastra para girar y pellizca para acercar."></main>
+<header><small>13 de diciembre</small><h1>Para ti, <em>Dana</em></h1></header>
+<footer><span class="mouse">Arrastra para girar · Rueda para acercarte · WASD para viajar</span><span class="touch">Gira con un dedo · Acércate y viaja con dos</span></footer>
+<button id="reset" aria-label="Volver al inicio" title="Volver al inicio">↺</button><button hidden id="pause" aria-label="Pausar música" title="Pausar música">Ⅱ</button>
+<button id="boom">BOOM</button>
+<audio id="music" preload="auto" loop src="musica de fondo/Måneskin - HONEY -instrumental.mp3"></audio>
+<script src="js/sonidos.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/galaxia.js"></script>
+</body>
+</html>
