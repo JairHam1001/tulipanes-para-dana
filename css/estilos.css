@@ -54,3 +54,21 @@ header,footer,#reset{transition:opacity .45s}
   #reset{left:calc(10px + env(safe-area-inset-left))}
   .immersive #boom{bottom:max(12px,env(safe-area-inset-bottom))}
 }
+/* Vista horizontal para teléfonos, incluso con la rotación del sistema bloqueada. */
+body.turn{position:fixed;left:0;top:0;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+.wide #gift{--w:min(39vmin,260px)}
+.wide #gift figure{margin-bottom:5vmin}
+.wide #openGift{font-size:clamp(16px,4.5vmin,21px);padding:.56em 1.8em}
+.wide header,.wide.message header{top:6px}
+.wide header small{font-size:9px}
+.wide h1{font-size:clamp(20px,6vmin,32px);margin:0}
+.wide footer{display:none}
+.wide #boom{padding:9px 16px;bottom:max(8px,env(safe-area-inset-bottom));font-size:12px}
+.wide #fullscreen,.wide #pause,.wide #reset{top:8px;width:38px;height:38px}
+.turn #fullscreen{right:calc(55px + env(safe-area-inset-bottom))}
+.turn #pause,.turn.waiting #fullscreen{right:calc(10px + env(safe-area-inset-bottom))}
+.turn #reset{left:calc(10px + env(safe-area-inset-top))}
+.turn #boom{bottom:9px}
+.turn #screenHint{max-width:80vh}
+.turn #gift i{animation-name:fallWide}
+@keyframes fallWide{to{transform:translate3d(var(--drift),130vw,0) rotate(240deg)}}

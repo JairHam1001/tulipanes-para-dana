@@ -296,7 +296,7 @@ function resize() {
   density.value=2.2*renderer.getPixelRatio()*(width<600 ? 1.05 : 1.22);
   camera.aspect=width/height;
   camera.updateProjectionMatrix();
-  galaxyHome=clamp(16/camera.aspect,16.5,27);
+  galaxyHome=clamp(16/camera.aspect,height<550 && width>height ? 14.6 : 16.5,27);
   textHome=Math.max(height<530?16:13.7,16.6/camera.aspect);
   fx.pointScale.value=clamp(height/900,.46,1.25);
   const framing=message?textHome:galaxyHome;
@@ -432,21 +432,26 @@ function separation() {
   return Math.max(5,Math.hypot(a.x-b.x,a.y-b.y));
 }
 stage.oncontextmenu=e=>e.preventDefault();
+function scenePoint(e){
+  return document.body.classList.contains('turn') ? [e.clientY,stage.clientHeight-e.clientX] : [e.clientX,e.clientY];
+}
 stage.onpointerdown=e=>{
+  const [px,py]=scenePoint(e);
   if(sequence||pointers.size>=2) return;
-  tap=!pointers.size && e.button===0 && !e.shiftKey ? {id:e.pointerId,x:e.clientX,y:e.clientY} : null;
+  tap=!pointers.size && e.button===0 && !e.shiftKey ? {id:e.pointerId,x:px,y:py} : null;
   stage.setPointerCapture(e.pointerId);
-  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  pointers.set(e.pointerId,{x:px,y:py});
 };
 stage.onpointermove=e=>{
+  const [px,py]=scenePoint(e);
   const old=pointers.get(e.pointerId);
   if(!old) return;
-  if(tap && Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8)tap=null;
+  if(tap && Math.hypot(px-tap.x,py-tap.y)>8)tap=null;
   if(reveal && performance.now()-reveal.at<1900)return;
   if(reveal && (!tap || pointers.size>1))clearSecret();
   const previous=pointers.size===2 ? separation() : 0;
-  const dx=e.clientX-old.x,dy=e.clientY-old.y;
-  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const dx=px-old.x,dy=py-old.y;
+  pointers.set(e.pointerId,{x:px,y:py});
   if(previous) goal=clamp(goal*previous/separation(),message ? .24 : 1.9,Math.max(home*1.2,34));
   if(previous || e.shiftKey || e.buttons===2) {
     const unit=range/height/(previous?2:1);
@@ -462,8 +467,9 @@ stage.onlostpointercapture=stage.onpointercancel=e=>{
   if(tap?.id===e.pointerId)tap=null;
 };
 stage.onpointerup=e=>{
-  if(tap?.id===e.pointerId && pointers.size===1 && Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=8)
-    touchCore(e.clientX,e.clientY);
+  const [px,py]=scenePoint(e);
+  if(tap?.id===e.pointerId && pointers.size===1 && Math.hypot(px-tap.x,py-tap.y)<=8)
+    touchCore(px,py);
   tap=null;
   pointers.delete(e.pointerId);
 };

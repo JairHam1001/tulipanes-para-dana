@@ -18,13 +18,16 @@
       hint.textContent='';
     }
     document.body.classList.toggle('immersive',fallback);
+    layout();
     button.setAttribute('aria-pressed',String(active));
     button.title=active?'Salir de pantalla completa':'Pantalla completa';
     button.setAttribute('aria-label',button.title);
   }
-  function portraitHint(){
-    if(mobile()&&!locked&&(native()||fallback)&&innerWidth>innerHeight)
-      notify('Gira el celular para ver la galaxia en vertical.');
+  function layout(){
+    const active=!!native()||fallback;
+    const rotate=active && innerWidth<innerHeight && (mobile() || innerWidth<650);
+    document.body.classList.toggle('turn',rotate);
+    document.body.classList.toggle('wide',active && (rotate || innerHeight<=550));
   }
   button.onclick=async()=>{
     button.disabled=true;
@@ -40,19 +43,19 @@
         await enter.call(root,{navigationUI:'hide'});
       }catch{
         fallback=true;
-        notify('Vista ampliada. Tu navegador conserva sus barras.');
+        notify('Vista horizontal ampliada');
       }
-      if(mobile() && screen.orientation?.lock){
+      if(native() && mobile() && screen.orientation?.lock){
         try{
-          await screen.orientation.lock('portrait');
+          await screen.orientation.lock('landscape');
           locked=true;
         }catch{ locked=false; }
       }
-      portraitHint();
+
     }catch{notify('Usa el control del navegador para salir.');}
     finally{button.disabled=false;update();}
   };
   document.addEventListener('fullscreenchange',update);
   document.addEventListener('webkitfullscreenchange',update);
-  window.addEventListener('resize',portraitHint);
+  window.addEventListener('resize',layout);
 })();
