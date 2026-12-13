@@ -41,3 +41,16 @@ header,footer,#reset{transition:opacity .45s}
 @keyframes flutter{from{transform:translateX(-24px) rotateY(20deg) rotate(-50deg)}to{transform:translateX(24px) rotateY(155deg) rotate(110deg)}}
 .waiting main,.waiting header,.waiting footer,.waiting>button{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#gift i,#gift i:before{animation-play-state:paused}}
+#fullscreen{position:fixed;z-index:7;visibility:visible;top:max(20px,env(safe-area-inset-top));right:74px;width:44px;height:44px;border:1px solid #ffd8ed55;border-radius:50%;background:#130c22a8;display:grid;place-items:center}
+.waiting #fullscreen{right:max(16px,env(safe-area-inset-right));color:#b53966;background:#fff9;border-color:#ef9ab7}
+#fullscreen svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fullscreen[aria-pressed=false] .shrink,#fullscreen[aria-pressed=true] .expand,.immersive footer,.immersive header{display:none}
+#screenHint{position:fixed;z-index:8;bottom:20%;left:50%;transform:translateX(-50%);text-align:center;background:#200e32eb;color:white;font:14px/1.45 system-ui;border-radius:16px;max-width:90vw;width:max-content;pointer-events:none}
+#screenHint:not(:empty){padding:10px 16px}
+@media(max-width:600px),(max-height:490px){
+  #fullscreen,#pause,#reset{top:max(10px,env(safe-area-inset-top));width:38px;height:38px}
+  #fullscreen{right:calc(56px + env(safe-area-inset-right))}
+  #pause{right:calc(10px + env(safe-area-inset-right))}
+  #reset{left:calc(10px + env(safe-area-inset-left))}
+  .immersive #boom{bottom:max(12px,env(safe-area-inset-bottom))}
+}

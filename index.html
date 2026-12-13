@@ -16,6 +16,14 @@
 <header><small>13 de diciembre</small><h1>Para ti, <em>Dana</em></h1></header>
 <footer><span class="mouse">Arrastra para girar · Rueda para acercarte · WASD para viajar</span><span class="touch">Gira con un dedo · Acércate y viaja con dos</span></footer>
 <button id="reset" aria-label="Volver al inicio" title="Volver al inicio">↺</button><button hidden id="pause" aria-label="Pausar música" title="Pausar música">Ⅱ</button>
+<button id="fullscreen" aria-label="Pantalla completa" title="Pantalla completa" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+    <path class="shrink" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>
+  </svg>
+</button>
+<div id="screenHint" role="status"></div>
+<script src="js/pantalla.js"></script>
 <button id="boom">BOOM</button>
 <audio id="music" preload="auto" loop src="musica de fondo/Måneskin - HONEY -instrumental.mp3"></audio>
 <script src="js/sonidos.js"></script>
